@@ -1,0 +1,37 @@
+{
+  "name": "ai-knowledge-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": "22.16.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.16.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "10.9.2",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "gate": "node scripts/gate.mjs",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --project tsconfig.json --noEmit",
+    "lint": "node ./node_modules/eslint/bin/eslint.js . && node ./node_modules/prettier/bin/prettier.cjs --check .",
+    "test": "node --test tests/tooling/*.test.mjs",
+    "test:db": "node scripts/test-db.mjs",
+    "build": "node ./node_modules/typescript/bin/tsc --project tsconfig.build.json"
+  },
+  "devDependencies": {
+    "eslint": "10.15.0",
+    "pg": "8.23.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2"
+  }
+}
