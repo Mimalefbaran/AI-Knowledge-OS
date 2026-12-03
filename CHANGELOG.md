@@ -12,7 +12,7 @@ All notable, verified project changes are recorded here. This repository has not
 - Recorded the user's explicit greenfield, client-platform, development-runtime, and S0 dependency decisions.
 - Defined S0 as greenfield repository/toolchain stabilization; product features remain frozen until S0 exit criteria are met.
 
-### S0-01 — Quality-gate bootstrap (blocked by execution environment)
+### S0-01 — Initial quality-gate checkpoint (2026-12-01; superseded by completion below)
 
 - Added exact direct dependency pins for TypeScript 6.0.3, ESLint 10.15.0, typescript-eslint 8.72.2, Prettier 3.10.1, and `pg` 8.23.1, with the approval evidence recorded in `docs/plans/DEPENDENCY-APPROVAL.md`.
 - Added a serial, fail-fast `npm run gate` runner and the real PostgreSQL 17/pgvector 0.8.7 connectivity harness.
@@ -23,7 +23,7 @@ All notable, verified project changes are recorded here. This repository has not
 - Lockfile generation still fails with `EAI_AGAIN` resolving `registry.npmjs.org`. The npm cache is empty. Docker, Podman, and PostgreSQL server/client tools are unavailable. No real PostgreSQL/pgvector test has passed.
 - At the initial checkpoint, hosted CI had not been run because no real, reviewed lockfile was available. The follow-on section below records the CI workflow configuration added afterward. No product features or UI have been started; S0-01 remains blocked.
 
-### S0-01 follow-on — CI wiring and npm pin enforcement (not yet hosted-verified)
+### S0-01 follow-on — CI wiring and npm pin enforcement (initial checkpoint; superseded 2026-12-03)
 
 - Extended the runtime policy and quality gate to enforce the exact npm `10.9.2` pin from npm's execution user-agent, in addition to Node.js `22.16.0`.
 - Added behavior tests covering the npm version policy, wrong-version rejection, unknown-version rejection, and reading the version from the npm execution environment. `npm test` reports 18 passed, 0 failed, and 0 skipped.

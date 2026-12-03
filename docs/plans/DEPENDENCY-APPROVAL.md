@@ -1,7 +1,7 @@
 # S0 dependency approval and verification
 
 **Prepared:** 2026-12-01
-**Status:** Approved by the user; installation and lockfile generation are blocked by registry DNS failure in the current environment.
+**Status:** Five direct dependencies approved; scoped transitive security override approved; hosted lockfile generation, installation, audit, and S0 gate verification passed on 2026-12-03.
 
 AGENTS.md §11.8 requires a written justification, registry and maintenance verification, an exact pin at least two weeks old, and explicit human approval before packages are added. This is the smallest proposed direct dependency set for S0-01. Application framework packages (React, Fastify, Vite, Tailwind, and TypeBox) remain out of scope until the S0 gate is established and their feature tasks are planned.
 
@@ -9,7 +9,7 @@ AGENTS.md §11.8 requires a written justification, registry and maintenance veri
 | ------------------- | -----------------: | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `typescript`        |            `6.0.3` | Strict project typecheck and deterministic TypeScript compilation.                                                            | Microsoft lists 6.0.3 as a stable release dated 2026-04-16. <https://github.com/microsoft/TypeScript/releases>                                                                        |
 | `eslint`            |          `10.15.0` | Mandatory static-analysis gate.                                                                                               | Official package metadata specifies Node `^20.19.0                                                                                                                                    |     | ^22.13.0 |     | >=24`; Node 22.16.0 satisfies the Node 22 range. <https://github.com/eslint/eslint/blob/main/package.json>                                                                                                                           |
-| `typescript-eslint` |           `8.72.2` | TypeScript parser and rules for ESLint flat configuration.                                                                    | Official release dated 2026-11-09. Its compatibility matrix supports ESLint `^8.57.0                                                                                                  |     | ^9.0.0   |     | ^10.0.0`and TypeScript`>=4.8.4 <6.1.0`, including the approved ESLint 10.15.0 and TypeScript 6.0.3 pair. <https://github.com/typescript-eslint/typescript-eslint/releases> <https://typescript-eslint.io/users/dependency-versions/> |
+| `typescript-eslint` |           `8.72.2` | TypeScript parser and rules for ESLint flat configuration.                                                                    | Official release dated 2026-11-09. Its compatibility matrix supports ESLint `^8.57.0 \|\| ^9.0.0 \|\| ^10.0.0` and TypeScript `>=4.8.4 <6.1.0`, including the approved ESLint 10.15.0 and TypeScript 6.0.3 pair. <https://github.com/typescript-eslint/typescript-eslint/releases> <https://typescript-eslint.io/users/dependency-versions/> |
 | `prettier`          |           `3.10.1` | Required formatter and formatting check.                                                                                      | npm version history lists 3.10.1 as published 19 days before this approval (2026-11-12), satisfying the two-week minimum. <https://www.npmjs.com/package/prettier?activeTab=versions> |
 | `pg`                |           `8.23.1` | PostgreSQL client for real integration checks against the pinned pgvector/PostgreSQL test service; no ORM or mocked database. | npm lists 8.23.1 as published about two months before this approval. <https://www.npmjs.com/package/pg?activeTab=versions>                                                            |
 
@@ -22,7 +22,7 @@ AGENTS.md §11.8 requires a written justification, registry and maintenance veri
 
 The user explicitly approved these five package names and exact versions in the conversation on 2026-12-01 by stating: **“Approve the five dependencies.”** This approval covers only the five direct dependencies in the table. It does not waive lockfile, transitive-tree inspection, test, database, CI, or other engineering requirements.
 
-## Installation and lockfile attempt
+## Initial local installation and lockfile attempt (2026-12-01; superseded by hosted verification)
 
 The exact pins are approved, but no package installation or lockfile generation has completed. After the user aligned the runtime with the active workspace, the command below was retried on 2026-12-01:
 
@@ -66,6 +66,6 @@ This changes only the nested `minimatch` resolution beneath `@typescript-eslint/
 
 ## Final lockfile and audit verification (2026-12-03)
 
-Hosted verification completed successfully on 2026-12-03 (GitHub Actions run `47063405836`). The regenerated and committed `package-lock.json` uses lockfileVersion 3 and contains 113 package entries. Its root development dependency table retains the five exact approved pins listed above; the nested `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` entry resolves to exactly `11.0.8`.
+Hosted verification completed successfully on 2026-12-03 (GitHub Actions run `47063744104`). The regenerated and committed `package-lock.json` uses lockfileVersion 3 and contains 113 package entries. Its root development dependency table retains the five exact approved pins listed above; the nested `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` entry resolves to exactly `11.0.8`.
 
 The hosted run completed `npm ci`, `npm audit --audit-level=moderate` (0 vulnerabilities), strict TypeScript typecheck, ESLint, full-repository Prettier, 18/18 Node tests, the PostgreSQL 17 / pgvector 0.8.7 integration check, and the production TypeScript build. The audited lockfile and formatter output were committed only to the isolated review branch `automation/s0-lockfile-bootstrap`; `main` was not modified.

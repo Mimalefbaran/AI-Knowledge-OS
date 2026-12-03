@@ -6,7 +6,7 @@ Baseline: **new greenfield repository; v1.51.0 explicitly excluded** (approved 2
 
 **S0-01 — deterministic quality gate, local toolchain, PostgreSQL harness, and CI: COMPLETE.** All automated S0 checks have passed in the hosted bootstrap workflow. The reviewed v3 lockfile is committed on the isolated branch `automation/s0-lockfile-bootstrap`. The stage is ready for human review and explicit closure under AGENTS.md §4; no product work has started.
 
-Latest complete hosted bootstrap evidence: GitHub Actions run **47063405836**, on 2026-12-03. It completed successfully, including lockfile generation, `npm ci`, full-repository Prettier, ESLint, `npm audit --audit-level=moderate`, `npm run gate`, and the audited-lockfile commit step.
+Latest complete hosted bootstrap evidence: GitHub Actions run **47063744104**, on 2026-12-03. It completed successfully, including lockfile generation, `npm ci`, full-repository Prettier, ESLint, `npm audit --audit-level=moderate`, `npm run gate`, and the audited-lockfile commit step.
 
 ## Gates
 
@@ -22,7 +22,7 @@ Latest complete hosted bootstrap evidence: GitHub Actions run **47063405836**, o
 | Database test             | PASS       | Connected to real PostgreSQL 17 with pgvector 0.8.7; extension availability/version verified.                                                                                                                                      |
 | Build                     | PASS       | Local TypeScript `6.0.3` production build completed.                                                                                                                                                                               |
 | Hosted bootstrap workflow | PASS       | Run `47063405836`, 2026-12-03; every step completed successfully.                                                                                                                                                                  |
-| Push / pull-request CI    | CONFIGURED | `.github/workflows/quality-gate.yml` installs from the committed lockfile, audits at moderate severity, and runs the same gate. A final run against the documentation-updated head is being triggered by the latest branch update. |
+| Push / pull-request CI    | CONFIGURED | `.github/workflows/quality-gate.yml` installs from the committed lockfile, audits at moderate severity, and runs the same gate on pushes and pull requests. |
 
 ## Direct dependency approvals
 
