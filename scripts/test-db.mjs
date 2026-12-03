@@ -1,9 +1,6 @@
 import { Client } from "pg";
 
-import {
-  isSupportedPgvectorVersion,
-  isSupportedPostgresVersionNumber,
-} from "../src/tooling/runtime-policy.mjs";
+import { isSupportedPgvectorVersion, isSupportedPostgresVersionNumber } from "../src/tooling/runtime-policy.mjs";
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -39,9 +36,7 @@ async function verifyDatabase() {
     }
 
     await client.query("CREATE EXTENSION IF NOT EXISTS vector");
-    const installedResult = await client.query(
-      "SELECT extversion FROM pg_extension WHERE extname = 'vector'",
-    );
+    const installedResult = await client.query("SELECT extversion FROM pg_extension WHERE extname = 'vector'");
     const installedVersion = installedResult.rows[0]?.extversion;
     if (typeof installedVersion !== "string" || !isSupportedPgvectorVersion(installedVersion)) {
       throw new Error("PGVECTOR_VERSION_UNSUPPORTED");
