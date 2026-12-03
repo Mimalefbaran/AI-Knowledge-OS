@@ -56,7 +56,7 @@ function readLockedDevDependencies(lockPackages) {
  * @returns {string[]}
  */
 function inspectDirectDependencyPin(name, expectedVersion, lockedDevDependencies, lockPackages) {
-  if (typeof expectedVersion !== "string" || !/^\\d+\\.\\d+\\.\\d+$/.test(expectedVersion)) {
+  if (typeof expectedVersion !== "string" || !/^\d+\.\d+\.\d+$/.test(expectedVersion)) {
     return [`${name} must use an exact stable version pin.`];
   }
 
