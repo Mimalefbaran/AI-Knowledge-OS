@@ -10,7 +10,7 @@ All notable, verified project changes are recorded here. This repository has not
 - Corrected `AGENTS.md` to define a web-first React MVP, with Electron deferred, while preserving the engineering, security, dependency-approval, and quality-gate requirements.
 - Archived the originally supplied `AGENTS.md` and retained the architecture report and UI reference materials.
 - Recorded the user's explicit greenfield, client-platform, development-runtime, and S0 dependency decisions.
-- Defined S0 as greenfield repository/toolchain stabilization; product features remain frozen until S0 exit criteria are met.
+- Defined S0 as greenfield repository/toolchain stabilization; product features remained frozen until the human recorded S0 closure in `STATUS.md`.
 
 ### S0-01 — Initial quality-gate checkpoint (2026-12-01; superseded by completion below)
 
@@ -29,10 +29,10 @@ All notable, verified project changes are recorded here. This repository has not
 - Added behavior tests covering the npm version policy, wrong-version rejection, unknown-version rejection, and reading the version from the npm execution environment. `npm test` reports 18 passed, 0 failed, and 0 skipped.
 - Added `.github/workflows/quality-gate.yml` for push, pull request, and manual runs. It configures the pinned PostgreSQL/pgvector service and invokes `npm run gate` even if dependency installation is skipped or fails. Third-party actions are pinned to immutable commit SHAs.
 - Added `.github/workflows/lockfile-bootstrap.yml`, a manual workflow that resolves a candidate lockfile with lifecycle scripts disabled, installs from that candidate, runs the quality gate, and uploads the lockfile artifact for review. It does not commit or push changes.
-- Both workflow files passed local YAML parsing and structural checks. Hosted workflow execution has not occurred because no Git remote is configured in this checkout.
-- A fresh local lockfile-generation attempt still fails with `EAI_AGAIN` resolving `registry.npmjs.org/eslint`. The reviewed lockfile, local dependency installation, ESLint/Prettier, pinned typecheck/build, and real PostgreSQL test remain incomplete; S0-01 remains blocked.
+- Both workflow files passed local YAML parsing and structural checks. Hosted workflow execution had not occurred at this checkpoint because no Git remote was configured in the local environment.
+- A fresh local lockfile-generation attempt still failed with `EAI_AGAIN` resolving `registry.npmjs.org/eslint`. The checkpoint was superseded by the hosted lockfile-generation and CI evidence recorded below.
 
-### S0-01 — Greenfield stabilization completed (2026-12-03)
+### S0-01 — Greenfield stabilization completed and closed (2026-12-03)
 
 - Finalized the deterministic quality gate, pinned development runtime, dependency approval record, and PostgreSQL integration harness.
 - Committed a v3 `package-lock.json` with 113 package entries. The five approved direct dependency versions remain unchanged.
@@ -40,4 +40,13 @@ All notable, verified project changes are recorded here. This repository has not
 - Corrected two ESLint complexity violations without disabling lint rules, and formatted the affected Markdown/source files with the pinned Prettier tool.
 - Hosted S0 bootstrap verification passed: exact Node.js/npm pins, lockfile generation, `npm ci`, full-repository Prettier, ESLint, all 18 unit tests, PostgreSQL 17 / pgvector 0.8.7 integration, TypeScript build, and dependency audit.
 - Added the moderate-severity npm audit to the normal push/pull-request quality workflow. No product feature or application schema was introduced.
-- S0-01 is complete and ready for explicit human stage closure; the review branch is `automation/s0-lockfile-bootstrap`. No product work is authorized until S0 is closed in `STATUS.md`.
+- The S0 review PR was merged and post-merge CI passed. The human then recorded `closed` in `STATUS.md` in commit [1671cf0](https://github.com/Mimalefbaran/AI-Knowledge-OS/commit/1671cf0fc4aa93e27007912edaa949c46d537bba).
+
+### S1-01 — Immutable note-version domain core (2026-12-03; implementation awaiting review)
+
+- Added pure `createNoteVersion`, `appendNoteVersion`, and `restoreNoteVersion` operations. Version records carry opaque workspace/note identity, a positive safe-integer version, a normalized ISO 8601 timestamp, and an opaque JSON document.
+- Version documents are deep-copied and deeply frozen. Invalid identities, version counters, timestamps, non-JSON values, cyclic structures, sparse arrays, accessor properties, symbol keys, and non-plain objects are rejected.
+- Historical restore appends a new version after the latest version, enforces workspace/note identity equality, and leaves historical snapshots unchanged.
+- Added eight note-version behavior tests and included the new source folder in strict JavaScript typechecking. The five approved direct dependencies and committed lockfile are unchanged; no package was added.
+- The full hosted gate passed on [run 47105096165](https://github.com/Mimalefbaran/AI-Knowledge-OS/actions/runs/47105096165): `npm ci` installed 112 packages; `npm audit --audit-level=moderate` found 0 vulnerabilities; strict typecheck, ESLint, Prettier, all 26 unit tests, PostgreSQL 17 / pgvector 0.8.7, and the production TypeScript build passed.
+- This task adds no persistence, SQL schema, migrations, API, UI, authentication, authorization, RLS, deletion, export, backup, or staged restore. Those remain separate tasks requiring their own plan and review.
