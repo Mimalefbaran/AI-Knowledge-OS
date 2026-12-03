@@ -54,6 +54,33 @@ jobs:
       - name: Install from the generated candidate lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Apply the repository's required Prettier formatting
+        run: >-
+          node ./node_modules/prettier/bin/prettier.cjs --write
+          AGENTS.md CHANGELOG.md docs/decisions/ARCHITECTURE-ADR-REGISTER.md
+          docs/plans/DEPENDENCY-APPROVAL.md docs/plans/S0-01-quality-gate.md
+          scripts/gate.mjs scripts/test-db.mjs STATUS.md
+          tests/tooling/dependency-policy.test.mjs
+
+      - name: Package formatted source candidates for review
+        run: |
+          mkdir -p "$RUNNER_TEMP/formatted-source"
+          cp --parents AGENTS.md CHANGELOG.md \
+            docs/decisions/ARCHITECTURE-ADR-REGISTER.md \
+            docs/plans/DEPENDENCY-APPROVAL.md docs/plans/S0-01-quality-gate.md \
+            scripts/gate.mjs scripts/test-db.mjs STATUS.md \
+            tests/tooling/dependency-policy.test.mjs \
+            "$RUNNER_TEMP/formatted-source"
+          (cd "$RUNNER_TEMP/formatted-source" && zip -qr "$RUNNER_TEMP/formatted-source.zip" .)
+
+      - name: Upload formatted source candidates for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: formatted-source-candidate-${{ github.run_id }}
+          path: ${{ runner.temp }}/formatted-source.zip
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Audit the resolved dependency tree
         run: npm audit --audit-level=moderate
 
