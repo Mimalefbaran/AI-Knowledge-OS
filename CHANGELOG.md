@@ -31,3 +31,13 @@ All notable, verified project changes are recorded here. This repository has not
 - Added `.github/workflows/lockfile-bootstrap.yml`, a manual workflow that resolves a candidate lockfile with lifecycle scripts disabled, installs from that candidate, runs the quality gate, and uploads the lockfile artifact for review. It does not commit or push changes.
 - Both workflow files passed local YAML parsing and structural checks. Hosted workflow execution has not occurred because no Git remote is configured in this checkout.
 - A fresh local lockfile-generation attempt still fails with `EAI_AGAIN` resolving `registry.npmjs.org/eslint`. The reviewed lockfile, local dependency installation, ESLint/Prettier, pinned typecheck/build, and real PostgreSQL test remain incomplete; S0-01 remains blocked.
+
+### S0-01 — Greenfield stabilization completed (2026-12-03)
+
+- Finalized the deterministic quality gate, pinned development runtime, dependency approval record, and PostgreSQL integration harness.
+- Committed a v3 `package-lock.json` with 113 package entries. The five approved direct dependency versions remain unchanged.
+- Applied the user-approved scoped override `@typescript-eslint/typescript-estree → minimatch@11.0.8`. The lockfile records the nested version exactly; `npm audit --audit-level=moderate` reports 0 vulnerabilities.
+- Corrected two ESLint complexity violations without disabling lint rules, and formatted the affected Markdown/source files with the pinned Prettier tool.
+- Hosted S0 bootstrap verification passed: exact Node.js/npm pins, lockfile generation, `npm ci`, full-repository Prettier, ESLint, all 18 unit tests, PostgreSQL 17 / pgvector 0.8.7 integration, TypeScript build, and dependency audit.
+- Added the moderate-severity npm audit to the normal push/pull-request quality workflow. No product feature or application schema was introduced.
+- S0-01 is complete and ready for explicit human stage closure; the review branch is `automation/s0-lockfile-bootstrap`. No product work is authorized until S0 is closed in `STATUS.md`.
