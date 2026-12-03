@@ -45,3 +45,21 @@ The user explicitly changed the required runtime to Node.js 22.16.0 and npm 10.9
 - Unit tests use Node's built-in `node:test` runner; no third-party test framework is added.
 - Extractor tests use Python's standard-library `unittest` when the extractor is introduced in S2.
 - React, Fastify, Vite, Tailwind, TypeBox, ORM, migration framework, container orchestration package, and external services are not part of this S0-01 approval.
+
+## Approved transitive security override (2026-12-03)
+
+The user explicitly approved a narrowly scoped npm override on 2026-12-03 after the hosted dependency audit found that `@typescript-eslint/typescript-estree@8.72.2` resolved `minimatch@10.2.6`, which was reported by npm audit with two moderate advisories (globparts amplification denial-of-service and `minimatch.escape()` matching correctness).
+
+The approved manifest override is:
+
+```json
+{
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.8"
+    }
+  }
+}
+```
+
+This changes only the nested `minimatch` resolution beneath `@typescript-eslint/typescript-estree`. It does not change any of the five user-approved direct dependency pins above. The override must be present in the regenerated v3 lockfile, the installed tree must resolve that nested dependency to exactly `11.0.8`, and `npm audit --audit-level=moderate` must pass before S0 can close. The full hosted S0 gate must be rerun against the pinned PostgreSQL service after the override. No audit suppression, severity threshold change, forced direct-dependency upgrade, or global override is authorized.
