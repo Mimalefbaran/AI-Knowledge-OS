@@ -14,6 +14,6 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": false
   },
-  "include": ["src/tooling/**/*.mjs"],
+  "include": ["src/**/*.mjs"],
   "exclude": ["node_modules", "dist"]
 }
