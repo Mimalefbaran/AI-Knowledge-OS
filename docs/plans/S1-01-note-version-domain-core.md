@@ -1,7 +1,9 @@
 # Task plan: S1-01 — Immutable note-version domain core
 
-**Stage / allowed now:** S1 Foundation. The user explicitly overrode AGENTS.md §§3–4 for this task on 2026-12-03. The recorded S0 closure is not being silently rewritten; this scoped waiver authorizes this S1 task only.
+**Stage / allowed now:** S1 Foundation. The user explicitly overrode AGENTS.md §§3–4 for this task on 2026-12-03.
+
 **Status:** Planned; implementation not yet started.
+
 **Scope boundary:** Pure domain logic only. No database schema, authentication/session code, authorization, RLS policy, deletion, export, backup, or restore implementation is included.
 
 ## Goal
