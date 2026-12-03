@@ -96,22 +96,10 @@ test("restoring an older version appends a new version with its historical conte
 test("version creation rejects invalid identity, version number, timestamp, and document root", () => {
   const valid = { ...metadata, document: initialDocument() };
 
-  expectDomainError(
-    () => createNoteVersion({ ...valid, workspaceId: " " }),
-    "INVALID_IDENTITY",
-  );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, noteId: "" }),
-    "INVALID_IDENTITY",
-  );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, version: 0 }),
-    "INVALID_VERSION_NUMBER",
-  );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, version: 1.5 }),
-    "INVALID_VERSION_NUMBER",
-  );
+  expectDomainError(() => createNoteVersion({ ...valid, workspaceId: " " }), "INVALID_IDENTITY");
+  expectDomainError(() => createNoteVersion({ ...valid, noteId: "" }), "INVALID_IDENTITY");
+  expectDomainError(() => createNoteVersion({ ...valid, version: 0 }), "INVALID_VERSION_NUMBER");
+  expectDomainError(() => createNoteVersion({ ...valid, version: 1.5 }), "INVALID_VERSION_NUMBER");
   expectDomainError(
     () => createNoteVersion({ ...valid, version: Number.MAX_SAFE_INTEGER + 1 }),
     "INVALID_VERSION_NUMBER",
@@ -124,14 +112,8 @@ test("version creation rejects invalid identity, version number, timestamp, and 
     () => createNoteVersion({ ...valid, createdAt: "2026-02-31T10:00:00Z" }),
     "INVALID_TIMESTAMP",
   );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, document: [] }),
-    "INVALID_DOCUMENT",
-  );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, document: null }),
-    "INVALID_DOCUMENT",
-  );
+  expectDomainError(() => createNoteVersion({ ...valid, document: [] }), "INVALID_DOCUMENT");
+  expectDomainError(() => createNoteVersion({ ...valid, document: null }), "INVALID_DOCUMENT");
 });
 
 test("version creation rejects values that cannot be represented as JSON", () => {
@@ -154,18 +136,16 @@ test("version creation rejects values that cannot be represented as JSON", () =>
 
   const cyclic = { type: "doc" };
   cyclic.self = cyclic;
-  expectDomainError(
-    () => createNoteVersion({ ...metadata, document: cyclic }),
-    "INVALID_DOCUMENT",
-  );
+  expectDomainError(() => createNoteVersion({ ...metadata, document: cyclic }), "INVALID_DOCUMENT");
 
   const sparse = [];
   sparse.length = 1;
   expectDomainError(
-    () => createNoteVersion({
-      ...metadata,
-      document: { type: "doc", content: sparse },
-    }),
+    () =>
+      createNoteVersion({
+        ...metadata,
+        document: { type: "doc", content: sparse },
+      }),
     "INVALID_DOCUMENT",
   );
 
@@ -202,19 +182,21 @@ test("restoring a version from another workspace or note is rejected", () => {
   });
 
   expectDomainError(
-    () => restoreNoteVersion({
-      latestVersion: latest,
-      historicalVersion: otherWorkspace,
-      createdAt: "2026-12-03T11:00:00Z",
-    }),
+    () =>
+      restoreNoteVersion({
+        latestVersion: latest,
+        historicalVersion: otherWorkspace,
+        createdAt: "2026-12-03T11:00:00Z",
+      }),
     "VERSION_IDENTITY_MISMATCH",
   );
   expectDomainError(
-    () => restoreNoteVersion({
-      latestVersion: latest,
-      historicalVersion: otherNote,
-      createdAt: "2026-12-03T11:00:00Z",
-    }),
+    () =>
+      restoreNoteVersion({
+        latestVersion: latest,
+        historicalVersion: otherNote,
+        createdAt: "2026-12-03T11:00:00Z",
+      }),
     "VERSION_IDENTITY_MISMATCH",
   );
 });
@@ -223,11 +205,12 @@ test("restore requires a historical version older than the current latest versio
   const latest = createNoteVersion({ ...metadata, document: initialDocument() });
 
   expectDomainError(
-    () => restoreNoteVersion({
-      latestVersion: latest,
-      historicalVersion: latest,
-      createdAt: "2026-12-03T11:00:00Z",
-    }),
+    () =>
+      restoreNoteVersion({
+        latestVersion: latest,
+        historicalVersion: latest,
+        createdAt: "2026-12-03T11:00:00Z",
+      }),
     "INVALID_RESTORATION_TARGET",
   );
 });
@@ -240,22 +223,24 @@ test("append and restore reject an exhausted version counter", () => {
   });
 
   expectDomainError(
-    () => appendNoteVersion({
-      previousVersion: latest,
-      document: initialDocument(),
-      createdAt: "2026-12-03T11:00:00Z",
-    }),
+    () =>
+      appendNoteVersion({
+        previousVersion: latest,
+        document: initialDocument(),
+        createdAt: "2026-12-03T11:00:00Z",
+      }),
     "INVALID_VERSION_NUMBER",
   );
   expectDomainError(
-    () => restoreNoteVersion({
-      latestVersion: latest,
-      historicalVersion: createNoteVersion({
-        ...metadata,
-        document: initialDocument(),
+    () =>
+      restoreNoteVersion({
+        latestVersion: latest,
+        historicalVersion: createNoteVersion({
+          ...metadata,
+          document: initialDocument(),
+        }),
+        createdAt: "2026-12-03T11:00:00Z",
       }),
-      createdAt: "2026-12-03T11:00:00Z",
-    }),
     "INVALID_VERSION_NUMBER",
   );
 });
