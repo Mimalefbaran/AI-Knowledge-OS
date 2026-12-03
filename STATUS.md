@@ -14,17 +14,17 @@ Latest S1 hosted quality evidence: [Quality Gate run 47105096165](https://github
 
 ## S1-01 verification
 
-| Gate | Result | Evidence |
-| --- | --- | --- |
-| Runtime | PASS | Hosted runner verified Node.js `22.16.0` and npm `10.9.2`. |
-| Clean install | PASS | `npm ci --ignore-scripts --no-audit --no-fund`; 112 packages installed from the existing lockfile. |
-| Dependency audit | PASS | `npm audit --audit-level=moderate`: **0 vulnerabilities**. |
-| Typecheck | PASS | Local TypeScript `6.0.3`, strict project check includes `src/**/*.mjs`. |
-| Lint / format | PASS | ESLint passed; Prettier reported all matched files use project code style. |
-| Unit / behavior tests | PASS | **26 passed, 0 failed, 0 skipped** (8 new note-version tests plus 18 existing tooling tests). |
-| Database gate | PASS | Connected to real PostgreSQL 17 with pgvector 0.8.7. No schema or migration was added. |
-| Build | PASS | Local TypeScript `6.0.3` production build completed. |
-| Hosted quality workflow | PASS | [Run 47105096165](https://github.com/Mimalefbaran/AI-Knowledge-OS/actions/runs/47105096165). |
+| Gate                    | Result | Evidence                                                                                           |
+| ----------------------- | ------ | -------------------------------------------------------------------------------------------------- |
+| Runtime                 | PASS   | Hosted runner verified Node.js `22.16.0` and npm `10.9.2`.                                         |
+| Clean install           | PASS   | `npm ci --ignore-scripts --no-audit --no-fund`; 112 packages installed from the existing lockfile. |
+| Dependency audit        | PASS   | `npm audit --audit-level=moderate`: **0 vulnerabilities**.                                         |
+| Typecheck               | PASS   | Local TypeScript `6.0.3`, strict project check includes `src/**/*.mjs`.                            |
+| Lint / format           | PASS   | ESLint passed; Prettier reported all matched files use project code style.                         |
+| Unit / behavior tests   | PASS   | **26 passed, 0 failed, 0 skipped** (8 new note-version tests plus 18 existing tooling tests).      |
+| Database gate           | PASS   | Connected to real PostgreSQL 17 with pgvector 0.8.7. No schema or migration was added.             |
+| Build                   | PASS   | Local TypeScript `6.0.3` production build completed.                                               |
+| Hosted quality workflow | PASS   | [Run 47105096165](https://github.com/Mimalefbaran/AI-Knowledge-OS/actions/runs/47105096165).       |
 
 Test-first evidence: [Run 47103607202](https://github.com/Mimalefbaran/AI-Knowledge-OS/actions/runs/47103607202) failed for the expected reason before implementation: the new tests could not import the not-yet-created `src/notes/note-version.mjs`. No test was weakened or skipped.
 
@@ -38,13 +38,13 @@ Test-first evidence: [Run 47103607202](https://github.com/Mimalefbaran/AI-Knowle
 
 ## Dependency approvals
 
-| Package | Exact version |
-| --- | ---: |
-| `eslint` | `10.15.0` |
-| `pg` | `8.23.1` |
-| `prettier` | `3.10.1` |
-| `typescript` | `6.0.3` |
-| `typescript-eslint` | `8.72.2` |
+| Package             | Exact version |
+| ------------------- | ------------: |
+| `eslint`            |     `10.15.0` |
+| `pg`                |      `8.23.1` |
+| `prettier`          |      `3.10.1` |
+| `typescript`        |       `6.0.3` |
+| `typescript-eslint` |      `8.72.2` |
 
 The user separately approved the narrow nested override `@typescript-eslint/typescript-estree → minimatch@11.0.8` on 2026-12-03. No direct dependency version or package was added for S1-01. The committed lockfile and direct pins are unchanged.
 
@@ -54,15 +54,15 @@ The architecture report dated 2026-11-26 states that ADRs 001–015 are accepted
 
 ## Human authorization
 
-| Date | Authorization | Scope |
-| --- | --- | --- |
+| Date       | Authorization                                                                                    | Scope                                                                                                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-12-03 | User explicitly stated: “I override AGENTS.md §§3–4 for this task. Proceed with S1 development.” | Authorizes S1-01 only. It does not waive AGENTS.md §14 escalation, the quality gates, Definition of Done, invariants, or separate review for schema, authentication, authorization, RLS, deletion, retention, export, backup, or restore. |
 
 ## S1 work items
 
-| ID | Task | Stage | State | Evidence | Reviewer |
-| --- | --- | --- | --- | --- | --- |
-| S1-01 | Immutable note-version domain core | S1 | **in_progress — review pending** | [Task plan](docs/plans/S1-01-note-version-domain-core.md); branch `s1/s1-01-note-version-domain-core`; [green CI](https://github.com/Mimalefbaran/AI-Knowledge-OS/actions/runs/47105096165) | Pending human review |
+| ID    | Task                               | Stage | State                            | Evidence                                                                                                                                                                                    | Reviewer             |
+| ----- | ---------------------------------- | ----- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| S1-01 | Immutable note-version domain core | S1    | **in_progress — review pending** | [Task plan](docs/plans/S1-01-note-version-domain-core.md); branch `s1/s1-01-note-version-domain-core`; [green CI](https://github.com/Mimalefbaran/AI-Knowledge-OS/actions/runs/47105096165) | Pending human review |
 
 ## Work completed in S1-01
 
