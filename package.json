@@ -22,7 +22,7 @@
   "scripts": {
     "gate": "node scripts/gate.mjs",
     "typecheck": "node ./node_modules/typescript/bin/tsc --project tsconfig.json --noEmit",
-    "lint": "node ./node_modules/eslint/bin/eslint.js . && node ./node_modules/prettier/bin/prettier.cjs --check \"**/*.{js,mjs,cjs,ts,tsx,json,yml,yaml}\"",
+    "lint": "node ./node_modules/eslint/bin/eslint.js . && node ./node_modules/prettier/bin/prettier.cjs --check .",
     "test": "node --test tests/tooling/*.test.mjs",
     "test:db": "node scripts/test-db.mjs",
     "build": "node ./node_modules/typescript/bin/tsc --project tsconfig.build.json"
