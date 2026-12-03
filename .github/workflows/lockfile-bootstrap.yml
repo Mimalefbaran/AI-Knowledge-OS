@@ -7,7 +7,7 @@ on:
       - automation/s0-lockfile-bootstrap
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   resolve:
@@ -87,6 +87,19 @@ jobs:
       - name: Run the complete quality gate against the pinned database
         if: always()
         run: npm run gate
+
+      - name: Commit the audited lockfile to the isolated S0 review branch
+        if: success() && github.ref == 'refs/heads/automation/s0-lockfile-bootstrap'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if git diff --cached --quiet; then
+            echo "The reviewed lockfile is already current."
+          else
+            git commit -m "build: commit audited dependency lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload the lockfile candidate for human review
         if: always() && hashFiles('package-lock.json') != ''
