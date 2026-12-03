@@ -6,7 +6,7 @@ Baseline: **new greenfield repository; v1.51.0 explicitly excluded** (approved 2
 
 **S0-01 — deterministic quality gate, local toolchain, PostgreSQL harness, and CI: COMPLETE.** All automated S0 checks have passed in the hosted bootstrap workflow. The reviewed v3 lockfile is committed on the isolated branch `automation/s0-lockfile-bootstrap`. The stage is ready for human review and explicit closure under AGENTS.md §4; no product work has started.
 
-Latest complete hosted bootstrap evidence: GitHub Actions run **47063744104**, on 2026-12-03. It completed successfully, including lockfile generation, `npm ci`, full-repository Prettier, ESLint, `npm audit --audit-level=moderate`, `npm run gate`, and the audited-lockfile commit step.
+Latest complete hosted bootstrap evidence: GitHub Actions run **47064079696**, on 2026-12-03. It completed successfully, including lockfile generation, `npm ci`, full-repository Prettier, ESLint, `npm audit --audit-level=moderate`, `npm run gate`, and the audited-lockfile commit step.
 
 ## Gates
 
