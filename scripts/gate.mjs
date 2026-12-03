@@ -46,6 +46,43 @@ function executeNpmScript(script) {
 }
 
 /**
+ * @param {string} nodeVersion
+ * @param {string | null} npmVersion
+ * @returns {string | null}
+ */
+function getRuntimeError(nodeVersion, npmVersion) {
+  if (!isSupportedNodeVersion(nodeVersion)) {
+    return `Node.js 22.16.0 is required for the quality gate (received ${nodeVersion}).`;
+  }
+  if (typeof npmVersion !== "string" || !isSupportedNpmVersion(npmVersion)) {
+    return `npm 10.9.2 is required for the quality gate (received ${npmVersion ?? "unknown"}).`;
+  }
+  return null;
+}
+
+/**
+ * @param {() => Promise<string[]>} checkDependencies
+ * @param {(script: string) => Promise<number>} execute
+ * @param {(message: string) => void} writeError
+ * @returns {Promise<number>}
+ */
+async function runRequiredChecks(checkDependencies, execute, writeError) {
+  const dependencyIssues = await checkDependencies();
+  if (dependencyIssues.length > 0) {
+    writeError(`Local dependency verification failed: ${dependencyIssues.join(" ")}`);
+    return 1;
+  }
+
+  for (const script of GATE_SCRIPTS) {
+    const exitCode = await execute(script);
+    if (!Number.isInteger(exitCode) || exitCode !== 0) {
+      return Number.isInteger(exitCode) ? exitCode : 1;
+    }
+  }
+  return 0;
+}
+
+/**
  * Run the required checks serially and stop on the first failure.
  * @param {{
  *   nodeVersion?: string,
@@ -65,30 +102,12 @@ export async function runGate(options = {}) {
   const checkDependencies = options.checkDependencies ?? inspectLocalDependencies;
   const writeError = options.writeError ?? console.error;
 
-  if (!isSupportedNodeVersion(nodeVersion)) {
-    writeError(`Node.js 22.16.0 is required for the quality gate (received ${nodeVersion}).`);
+  const runtimeError = getRuntimeError(nodeVersion, npmVersion);
+  if (runtimeError) {
+    writeError(runtimeError);
     return 1;
   }
-
-  if (typeof npmVersion !== "string" || !isSupportedNpmVersion(npmVersion)) {
-    writeError(`npm 10.9.2 is required for the quality gate (received ${npmVersion ?? "unknown"}).`);
-    return 1;
-  }
-
-  const dependencyIssues = await checkDependencies();
-  if (dependencyIssues.length > 0) {
-    writeError(`Local dependency verification failed: ${dependencyIssues.join(" ")}`);
-    return 1;
-  }
-
-  for (const script of GATE_SCRIPTS) {
-    const exitCode = await execute(script);
-    if (!Number.isInteger(exitCode) || exitCode !== 0) {
-      return Number.isInteger(exitCode) ? exitCode : 1;
-    }
-  }
-
-  return 0;
+  return runRequiredChecks(checkDependencies, execute, writeError);
 }
 
 const invokedPath = process.argv[1];
