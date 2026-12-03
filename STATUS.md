@@ -10,29 +10,29 @@ Latest complete hosted bootstrap evidence: GitHub Actions run **47063405836**, o
 
 ## Gates
 
-| Gate | Result | Evidence |
-|---|---|---|
-| Runtime pin | PASS | Hosted runner verified Node.js `22.16.0` and npm `10.9.2`. |
-| Dependency lockfile | PASS | Committed `package-lock.json`, lockfileVersion 3, 113 package entries. Root direct pins match the five approved packages exactly. |
-| Clean install | PASS | `npm ci --ignore-scripts --no-audit --no-fund` completed from the regenerated lockfile. |
-| Dependency security audit | PASS | `npm audit --audit-level=moderate` reported **0 vulnerabilities** after the approved scoped override. |
-| Typecheck | PASS | Local TypeScript `6.0.3`, strict project check. |
-| Lint / format | PASS | ESLint passed and full-repository Prettier `--check .` reported all matched files use Prettier style. |
-| Unit / behavior tests | PASS | 18 passed, 0 failed, 0 skipped. |
-| Database test | PASS | Connected to real PostgreSQL 17 with pgvector 0.8.7; extension availability/version verified. |
-| Build | PASS | Local TypeScript `6.0.3` production build completed. |
-| Hosted bootstrap workflow | PASS | Run `47063405836`, 2026-12-03; every step completed successfully. |
-| Push / pull-request CI | CONFIGURED | `.github/workflows/quality-gate.yml` installs from the committed lockfile, audits at moderate severity, and runs the same gate. A final run against the documentation-updated head is being triggered by the latest branch update. |
+| Gate                      | Result     | Evidence                                                                                                                                                                                                                           |
+| ------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime pin               | PASS       | Hosted runner verified Node.js `22.16.0` and npm `10.9.2`.                                                                                                                                                                         |
+| Dependency lockfile       | PASS       | Committed `package-lock.json`, lockfileVersion 3, 113 package entries. Root direct pins match the five approved packages exactly.                                                                                                  |
+| Clean install             | PASS       | `npm ci --ignore-scripts --no-audit --no-fund` completed from the regenerated lockfile.                                                                                                                                            |
+| Dependency security audit | PASS       | `npm audit --audit-level=moderate` reported **0 vulnerabilities** after the approved scoped override.                                                                                                                              |
+| Typecheck                 | PASS       | Local TypeScript `6.0.3`, strict project check.                                                                                                                                                                                    |
+| Lint / format             | PASS       | ESLint passed and full-repository Prettier `--check .` reported all matched files use Prettier style.                                                                                                                              |
+| Unit / behavior tests     | PASS       | 18 passed, 0 failed, 0 skipped.                                                                                                                                                                                                    |
+| Database test             | PASS       | Connected to real PostgreSQL 17 with pgvector 0.8.7; extension availability/version verified.                                                                                                                                      |
+| Build                     | PASS       | Local TypeScript `6.0.3` production build completed.                                                                                                                                                                               |
+| Hosted bootstrap workflow | PASS       | Run `47063405836`, 2026-12-03; every step completed successfully.                                                                                                                                                                  |
+| Push / pull-request CI    | CONFIGURED | `.github/workflows/quality-gate.yml` installs from the committed lockfile, audits at moderate severity, and runs the same gate. A final run against the documentation-updated head is being triggered by the latest branch update. |
 
 ## Direct dependency approvals
 
-| Package | Exact version |
-|---|---:|
-| `eslint` | `10.15.0` |
-| `pg` | `8.23.1` |
-| `prettier` | `3.10.1` |
-| `typescript` | `6.0.3` |
-| `typescript-eslint` | `8.72.2` |
+| Package             | Exact version |
+| ------------------- | ------------: |
+| `eslint`            |     `10.15.0` |
+| `pg`                |      `8.23.1` |
+| `prettier`          |      `3.10.1` |
+| `typescript`        |       `6.0.3` |
+| `typescript-eslint` |      `8.72.2` |
 
 The user separately approved the narrow nested override `@typescript-eslint/typescript-estree → minimatch@11.0.8` on 2026-12-03. The five direct versions above were not changed. The lockfile resolves the nested minimatch entry to exactly `11.0.8`; npm audit is clean.
 

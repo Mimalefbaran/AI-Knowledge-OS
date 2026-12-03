@@ -97,7 +97,6 @@ No package additions or version changes; no generated/hand-written lockfile; no 
 - The bootstrap workflow is not triggered because this local repository has no Git remote configured. The candidate lockfile remains absent; the latest local generation attempt fails with `EAI_AGAIN` resolving `registry.npmjs.org/eslint`.
 - Follow-on acceptance criteria 1–5 have local implementation evidence; criteria 6 is locally validated but hosted semantics/run remains NOT RUN; criterion 7 is updated. S0-01 remains blocked until a candidate lockfile is reviewed and committed, all gate stages pass on the pinned PostgreSQL service, hosted CI is green, and a human approves the change.
 
-
 ## Final completion report (2026-12-03)
 
 ### Acceptance criteria and evidence

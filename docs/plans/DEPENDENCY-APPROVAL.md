@@ -64,7 +64,6 @@ The approved manifest override is:
 
 This changes only the nested `minimatch` resolution beneath `@typescript-eslint/typescript-estree`. It does not change any of the five user-approved direct dependency pins above. The override must be present in the regenerated v3 lockfile, the installed tree must resolve that nested dependency to exactly `11.0.8`, and `npm audit --audit-level=moderate` must pass before S0 can close. The full hosted S0 gate must be rerun against the pinned PostgreSQL service after the override. No audit suppression, severity threshold change, forced direct-dependency upgrade, or global override is authorized.
 
-
 ## Final lockfile and audit verification (2026-12-03)
 
 Hosted verification completed successfully on 2026-12-03 (GitHub Actions run `47063405836`). The regenerated and committed `package-lock.json` uses lockfileVersion 3 and contains 113 package entries. Its root development dependency table retains the five exact approved pins listed above; the nested `node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch` entry resolves to exactly `11.0.8`.
