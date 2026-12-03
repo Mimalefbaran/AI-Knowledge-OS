@@ -42,6 +42,7 @@ jobs:
         with:
           node-version-file: .node-version
           check-latest: false
+          package-manager-cache: false
 
       - name: Verify the exact Node.js and npm pins
         run: |
