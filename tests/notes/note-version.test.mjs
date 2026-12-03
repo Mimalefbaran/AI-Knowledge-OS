@@ -104,34 +104,18 @@ test("version creation rejects invalid identity, version number, timestamp, and 
     () => createNoteVersion({ ...valid, version: Number.MAX_SAFE_INTEGER + 1 }),
     "INVALID_VERSION_NUMBER",
   );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, createdAt: "2026-12-03T10:00:00" }),
-    "INVALID_TIMESTAMP",
-  );
-  expectDomainError(
-    () => createNoteVersion({ ...valid, createdAt: "2026-02-31T10:00:00Z" }),
-    "INVALID_TIMESTAMP",
-  );
+  expectDomainError(() => createNoteVersion({ ...valid, createdAt: "2026-12-03T10:00:00" }), "INVALID_TIMESTAMP");
+  expectDomainError(() => createNoteVersion({ ...valid, createdAt: "2026-02-31T10:00:00Z" }), "INVALID_TIMESTAMP");
   expectDomainError(() => createNoteVersion({ ...valid, document: [] }), "INVALID_DOCUMENT");
   expectDomainError(() => createNoteVersion({ ...valid, document: null }), "INVALID_DOCUMENT");
 });
 
 test("version creation rejects values that cannot be represented as JSON", () => {
   const withValue = (value) => ({ type: "doc", value });
-  const invalidValues = [
-    undefined,
-    Number.NaN,
-    Number.POSITIVE_INFINITY,
-    1n,
-    () => "not JSON",
-    new Date(),
-  ];
+  const invalidValues = [undefined, Number.NaN, Number.POSITIVE_INFINITY, 1n, () => "not JSON", new Date()];
 
   for (const value of invalidValues) {
-    expectDomainError(
-      () => createNoteVersion({ ...metadata, document: withValue(value) }),
-      "INVALID_DOCUMENT",
-    );
+    expectDomainError(() => createNoteVersion({ ...metadata, document: withValue(value) }), "INVALID_DOCUMENT");
   }
 
   const cyclic = { type: "doc" };
@@ -154,16 +138,10 @@ test("version creation rejects values that cannot be represented as JSON", () =>
     enumerable: true,
     get: () => [],
   });
-  expectDomainError(
-    () => createNoteVersion({ ...metadata, document: withGetter }),
-    "INVALID_DOCUMENT",
-  );
+  expectDomainError(() => createNoteVersion({ ...metadata, document: withGetter }), "INVALID_DOCUMENT");
 
   const withSymbol = { type: "doc", [Symbol("hidden")]: true };
-  expectDomainError(
-    () => createNoteVersion({ ...metadata, document: withSymbol }),
-    "INVALID_DOCUMENT",
-  );
+  expectDomainError(() => createNoteVersion({ ...metadata, document: withSymbol }), "INVALID_DOCUMENT");
 });
 
 test("restoring a version from another workspace or note is rejected", () => {
