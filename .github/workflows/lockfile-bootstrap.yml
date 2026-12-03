@@ -2,6 +2,9 @@ name: Resolve Dependency Lockfile
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - automation/s0-lockfile-bootstrap
 
 permissions:
   contents: read
