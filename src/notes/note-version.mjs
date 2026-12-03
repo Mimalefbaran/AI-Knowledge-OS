@@ -20,7 +20,11 @@
  * } NoteVersionErrorCode
  */
 
-const timestampPattern = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-](\d{2}):(\d{2}))$/;
+const timestampPattern = new RegExp(
+  "^(\\d{4})-(\\d{2})-(\\d{2})T" +
+    "(\\d{2}):(\\d{2}):(\\d{2})" +
+    "(?:\\.(\\d{1,3}))?(Z|[+-](\\d{2}):(\\d{2}))$",
+);
 
 export class NoteVersionError extends Error {
   /**
@@ -221,6 +225,9 @@ function copyJsonValue(value, ancestors) {
   try {
     if (Array.isArray(value)) {
       return copyJsonArray(value, ancestors);
+    }
+    if (!isPlainObject(value)) {
+      rejectDocument();
     }
     return copyJsonObject(value, ancestors);
   } finally {
