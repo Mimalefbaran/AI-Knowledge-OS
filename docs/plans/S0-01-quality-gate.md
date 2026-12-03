@@ -1,7 +1,7 @@
 # Task plan: S0-01 — Establish `npm run gate` and CI
 
 **Stage / allowed now:** S0; yes. AGENTS.md §3 makes this the first stabilization task. No product feature may start before S0 closes.
-**Status:** Blocked by registry DNS and unavailable real PostgreSQL tooling. The user explicitly approved Node.js 22.16.0 and npm 10.9.2 to match the active workspace; the repository pins and tests now enforce that exact runtime. Bootstrap instructions are in [`ENVIRONMENT-BOOTSTRAP.md`](./ENVIRONMENT-BOOTSTRAP.md).
+**Status:** Complete; all automated S0 acceptance criteria passed in hosted CI on 2026-12-03. The task is ready for explicit human stage closure under AGENTS.md §4. The user approved Node.js 22.16.0 / npm 10.9.2 as a development-only runtime override.
 
 ## Goal
 
@@ -88,7 +88,6 @@ Make the approved npm runtime pin executable policy and add GitHub Actions workf
 
 No package additions or version changes; no generated/hand-written lockfile; no automatic commit/push; no product application code; no change to PostgreSQL/pgvector pins or architecture decisions.
 
-
 ### Follow-on implementation results
 
 - Test-first evidence: the two npm-version gate tests were added first and failed against the prior gate implementation (14 passed, 2 failed); after enforcing the npm version, the full suite passed (18 passed, 0 failed, 0 skipped).
@@ -97,3 +96,38 @@ No package additions or version changes; no generated/hand-written lockfile; no 
 - Local YAML parsing, workflow structure assertions, action SHA assertions, source line-length check, JavaScript syntax check, and `git diff --check` passed. These checks do not substitute for hosted Actions execution.
 - The bootstrap workflow is not triggered because this local repository has no Git remote configured. The candidate lockfile remains absent; the latest local generation attempt fails with `EAI_AGAIN` resolving `registry.npmjs.org/eslint`.
 - Follow-on acceptance criteria 1–5 have local implementation evidence; criteria 6 is locally validated but hosted semantics/run remains NOT RUN; criterion 7 is updated. S0-01 remains blocked until a candidate lockfile is reviewed and committed, all gate stages pass on the pinned PostgreSQL service, hosted CI is green, and a human approves the change.
+
+## Final completion report (2026-12-03)
+
+### Acceptance criteria and evidence
+
+1. **Deterministic fail-fast quality gate:** PASS. Runtime pins, exact local dependency/lockfile preflight, serial check order, and first-failure exit propagation are enforced.
+2. **Real PostgreSQL integration:** PASS. Hosted runner connected to PostgreSQL 17 with pgvector 0.8.7 and verified the installed extension version.
+3. **Approved dependencies and lockfile:** PASS. All five direct pins remain unchanged; committed v3 lockfile contains 113 package entries and exact integrity metadata.
+4. **Clean installation:** PASS. `npm ci --ignore-scripts --no-audit --no-fund` completed from the regenerated committed lockfile.
+5. **No global executable fallback:** PASS. Typecheck, lint, and build scripts invoke local package entry points only.
+6. **No hidden or skipped checks:** PASS. The complete gate ran; no required S0 check was skipped or mocked.
+7. **CI and documentation:** PASS. Push/PR CI includes `npm ci`, `npm audit --audit-level=moderate`, and the full gate; the bootstrap workflow is pinned to immutable action SHAs and uses the real database service.
+
+### Final hosted results
+
+- Node.js `22.16.0` / npm `10.9.2`: PASS.
+- `npm ci`: PASS.
+- `npm audit --audit-level=moderate`: PASS, 0 vulnerabilities.
+- Strict TypeScript typecheck: PASS.
+- ESLint and full-repository Prettier: PASS.
+- Unit tests: 18 passed, 0 failed, 0 skipped.
+- PostgreSQL 17 / pgvector 0.8.7: PASS.
+- TypeScript production build: PASS.
+
+### Approved security override
+
+The user approved `@typescript-eslint/typescript-estree → minimatch@11.0.8` on 2026-12-03. Only that scoped nested resolution changed; the five direct dependencies stayed at their approved exact versions. The audit was rerun against the regenerated lockfile and is clean.
+
+### Out of scope / NOT REQUIRED IN S0
+
+No application schema or migration was added. Tenant/RLS canaries, deletion cascades, and idempotent job integration tests are introduced with the first schema/queue work in S1. Python extractor tests are introduced in S2. Electron packaging is deferred. No product UI or feature work started.
+
+### Closure
+
+S0-01 is complete and ready for explicit human stage closure. Product work remains frozen until the human records S0 as closed in `STATUS.md`.

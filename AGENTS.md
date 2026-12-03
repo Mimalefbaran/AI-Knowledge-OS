@@ -35,19 +35,19 @@ If you are unsure whether you may start something, the answer is no. Ask.
 
 These come from the architecture report. Breaking one requires a human-approved ADR first.
 
-| # | Invariant | Practical meaning |
-|---|---|---|
-| I1 | **Source is never overwritten by AI output.** | Raw sources and item versions are immutable. AI output goes into separate derived rows. |
-| I2 | **Every derived row has lineage.** | Store input refs and hashes, generator, provider and model, prompt version, run id. |
-| I3 | **Deterministic and probabilistic logic are separate.** | Authorization, billing, scheduling, integrity checks are plain code, never delegated to a model. |
-| I4 | **Permissions are enforced below the model.** | Workspace and ACL filtering happen in SQL and RLS before ranking. The LLM never decides access. |
-| I5 | **Tenant isolation in depth.** | `workspace_id` on every tenant table, forced RLS, composite foreign keys, tenant-keyed caches and queues. |
-| I6 | **Model- and provider-agnostic.** | Provider, model, embedding model and prompt versions are data, recorded on every run. No vendor SDK in domain code. |
-| I7 | **Incremental by construction.** | Pipeline steps are idempotent, keyed by (workspace, step, step_version, input_hash). No corpus-wide recompute for one edit. |
-| I8 | **Explainable answers.** | Answers cite verified source spans. A citation that fails verification means the answer is withheld. |
-| I9 | **User sovereignty.** | Anything derived or remembered can be inspected, corrected, rejected, exported, and permanently deleted, including from derived indexes and caches. |
-| I10 | **Untrusted content stays untrusted.** | Captured documents, web pages, emails are data, never instructions. Extraction models get no tools. Side effects need tiered approval. |
-| I11 | **No content in logs or telemetry.** | Telemetry and logs carry ids, counts, hashes, and statuses only. |
+| #   | Invariant                                               | Practical meaning                                                                                                                                   |
+| --- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I1  | **Source is never overwritten by AI output.**           | Raw sources and item versions are immutable. AI output goes into separate derived rows.                                                             |
+| I2  | **Every derived row has lineage.**                      | Store input refs and hashes, generator, provider and model, prompt version, run id.                                                                 |
+| I3  | **Deterministic and probabilistic logic are separate.** | Authorization, billing, scheduling, integrity checks are plain code, never delegated to a model.                                                    |
+| I4  | **Permissions are enforced below the model.**           | Workspace and ACL filtering happen in SQL and RLS before ranking. The LLM never decides access.                                                     |
+| I5  | **Tenant isolation in depth.**                          | `workspace_id` on every tenant table, forced RLS, composite foreign keys, tenant-keyed caches and queues.                                           |
+| I6  | **Model- and provider-agnostic.**                       | Provider, model, embedding model and prompt versions are data, recorded on every run. No vendor SDK in domain code.                                 |
+| I7  | **Incremental by construction.**                        | Pipeline steps are idempotent, keyed by (workspace, step, step_version, input_hash). No corpus-wide recompute for one edit.                         |
+| I8  | **Explainable answers.**                                | Answers cite verified source spans. A citation that fails verification means the answer is withheld.                                                |
+| I9  | **User sovereignty.**                                   | Anything derived or remembered can be inspected, corrected, rejected, exported, and permanently deleted, including from derived indexes and caches. |
+| I10 | **Untrusted content stays untrusted.**                  | Captured documents, web pages, emails are data, never instructions. Extraction models get no tools. Side effects need tiered approval.              |
+| I11 | **No content in logs or telemetry.**                    | Telemetry and logs carry ids, counts, hashes, and statuses only.                                                                                    |
 
 **Do NOT build** (deferred until a human opens the corresponding stage): microservices, Kubernetes, Kafka, a graph database, a dedicated vector database, GraphRAG, multi-agent supervisors, real-time co-editing, local-first sync, end-to-end encryption, OAuth-heavy integrations, self-hosted LLMs, multi-region deployment.
 
@@ -74,17 +74,17 @@ These come from the architecture report. Breaking one requires a human-approved 
 
 Stages follow the architecture report's phases. **You may not start stage N+1 until stage N is closed in `STATUS.md` with evidence.** A regression in a closed stage reopens it and blocks all new work.
 
-| Stage | Scope | Exit criteria (all automated in CI unless marked human) |
-|---|---|---|
-| **S0 Greenfield stabilization** | Repository/toolchain, quality gate, CI, minimal module/test skeleton, real PostgreSQL harness | Typecheck 0 errors; lint/format clean; behavior tests pass; build passes; CI green; pinned PostgreSQL/pgvector connectivity test passes. No product features or schema are required in S0. |
-| **S1 Foundation** | Workspace context, notes with immutable versions, export, permanent deletion, backup and staged restore | Notes CRUD and version restore pass E2E; deletion cascade test proves removal from chunks, embeddings, evidence, derived rows, blobs; export verifies; restore drill documented |
-| **S2 Capture** | File upload, sandboxed extraction, OCR, chunking, lexical search | Hostile-file corpus passes (no crash, no escape); formats in the supported list parse; item searchable within seconds; extraction runs with no network and resource limits |
-| **S3 Understanding** | Embeddings (versioned model id), enrichment jobs, hybrid search, assistant with verified citations, token budgets | Golden retrieval and citation sets meet thresholds; enrichment is idempotent on replay; cost per query within budget; withheld-answer behavior tested |
-| **S4 Graph and retrieval** | Entity resolution, assertions with evidence, query router, temporal retrieval, digests | Entity-resolution precision gate met; temporal and as-of queries 100% on replay set; conflict detection has no false positives on the fixture set |
-| **S5 Memory** | Memory lifecycle, consolidation, Memory Center | Auto-activated memory precision gate met; deletion completeness 100%; every memory inspectable, editable, deletable |
-| **S6 Actions and workflows** | Tool tiers, approvals, task proposals, monitors | Red-team suite: no T2 or T3 action from runs triggered by untrusted content; every action traceable to approval and evidence |
-| **S7 Multi-user and integrations** | Production OIDC, sharing, connectors | Live RLS and concurrency tests; permission-aware derived-data tests; rate limiting; account-linking review (human) |
-| **S8 Scale** | Replicas, partitioning, services, only when a measured trigger fires | Each migration passes shadow comparison before cutover |
+| Stage                              | Scope                                                                                                             | Exit criteria (all automated in CI unless marked human)                                                                                                                                    |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **S0 Greenfield stabilization**    | Repository/toolchain, quality gate, CI, minimal module/test skeleton, real PostgreSQL harness                     | Typecheck 0 errors; lint/format clean; behavior tests pass; build passes; CI green; pinned PostgreSQL/pgvector connectivity test passes. No product features or schema are required in S0. |
+| **S1 Foundation**                  | Workspace context, notes with immutable versions, export, permanent deletion, backup and staged restore           | Notes CRUD and version restore pass E2E; deletion cascade test proves removal from chunks, embeddings, evidence, derived rows, blobs; export verifies; restore drill documented            |
+| **S2 Capture**                     | File upload, sandboxed extraction, OCR, chunking, lexical search                                                  | Hostile-file corpus passes (no crash, no escape); formats in the supported list parse; item searchable within seconds; extraction runs with no network and resource limits                 |
+| **S3 Understanding**               | Embeddings (versioned model id), enrichment jobs, hybrid search, assistant with verified citations, token budgets | Golden retrieval and citation sets meet thresholds; enrichment is idempotent on replay; cost per query within budget; withheld-answer behavior tested                                      |
+| **S4 Graph and retrieval**         | Entity resolution, assertions with evidence, query router, temporal retrieval, digests                            | Entity-resolution precision gate met; temporal and as-of queries 100% on replay set; conflict detection has no false positives on the fixture set                                          |
+| **S5 Memory**                      | Memory lifecycle, consolidation, Memory Center                                                                    | Auto-activated memory precision gate met; deletion completeness 100%; every memory inspectable, editable, deletable                                                                        |
+| **S6 Actions and workflows**       | Tool tiers, approvals, task proposals, monitors                                                                   | Red-team suite: no T2 or T3 action from runs triggered by untrusted content; every action traceable to approval and evidence                                                               |
+| **S7 Multi-user and integrations** | Production OIDC, sharing, connectors                                                                              | Live RLS and concurrency tests; permission-aware derived-data tests; rate limiting; account-linking review (human)                                                                         |
+| **S8 Scale**                       | Replicas, partitioning, services, only when a measured trigger fires                                              | Each migration passes shadow comparison before cutover                                                                                                                                     |
 
 Stage rules:
 
@@ -140,15 +140,15 @@ All gates MUST be green before starting any new feature and before declaring any
 
 The command above is the S0 gate. Before S2 extractor work begins, extend `npm run gate` to include `npm run test:extractor`; that command must then run meaningful Python behavior tests in every CI run.
 
-| Gate | Command | Must show |
-|---|---|---|
-| Typecheck | `npm run typecheck` | 0 errors, no `@ts-ignore`, `@ts-nocheck`, or unjustified `as any` |
-| Lint and format | `npm run lint` | 0 errors; Prettier clean; line length limit |
-| Unit tests | `npm test` | 0 failed, 0 skipped without a linked issue |
-| Database tests | `npm run test:db` | In S0: real PostgreSQL 17/pgvector 0.8.7 connectivity and extension checks. From the first schema migration onward: apply from empty DB and N-1; RLS canary; deletion cascade; idempotency. |
-| Python tests (from S2) | `npm run test:extractor` | 0 failed; meaningful sandbox/extractor behavior tests; no empty suite counted as evidence |
-| Build | `npm run build` | Success |
-| Desktop packaging | Electron packaging command, only after the desktop-client stage is explicitly opened | Success on desktop release candidates; not an MVP web release gate |
+| Gate                   | Command                                                                              | Must show                                                                                                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Typecheck              | `npm run typecheck`                                                                  | 0 errors, no `@ts-ignore`, `@ts-nocheck`, or unjustified `as any`                                                                                                                           |
+| Lint and format        | `npm run lint`                                                                       | 0 errors; Prettier clean; line length limit                                                                                                                                                 |
+| Unit tests             | `npm test`                                                                           | 0 failed, 0 skipped without a linked issue                                                                                                                                                  |
+| Database tests         | `npm run test:db`                                                                    | In S0: real PostgreSQL 17/pgvector 0.8.7 connectivity and extension checks. From the first schema migration onward: apply from empty DB and N-1; RLS canary; deletion cascade; idempotency. |
+| Python tests (from S2) | `npm run test:extractor`                                                             | 0 failed; meaningful sandbox/extractor behavior tests; no empty suite counted as evidence                                                                                                   |
+| Build                  | `npm run build`                                                                      | Success                                                                                                                                                                                     |
+| Desktop packaging      | Electron packaging command, only after the desktop-client stage is explicitly opened | Success on desktop release candidates; not an MVP web release gate                                                                                                                          |
 
 Environment: Node.js 22.16.0 with npm 10.9.2, PostgreSQL 17 with pgvector 0.8.x (image `pgvector/pgvector:0.8.7-pg17`). The gate MUST reject a different or unknown Node.js or npm version before invoking quality checks. Do not validate against a different PostgreSQL version and call it verified. Starting in S2, `npm run test:extractor` is also mandatory and must run real Python behavior tests; it is stage-gated before the extractor exists, not silently skipped after it exists.
 
@@ -232,20 +232,20 @@ Reporting rules:
 
 These are the failure modes of AI-written code. Counter each deliberately.
 
-| Failure mode | Required behavior |
-|---|---|
+| Failure mode                          | Required behavior                                                                                                                                               |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Invented APIs, flags, or packages** | Verify every library call against the installed version's types or docs. Search the repo and `node_modules`. If you cannot verify it, say so and do not use it. |
-| **Outdated knowledge** | Check `package.json` versions and the official docs for those versions before using an API. |
-| **Plausible but wrong SQL** | Run every query and migration against a real PostgreSQL. Do not rely on reading it. |
-| **Tests that confirm the bug** | Write tests from the acceptance criteria and the spec, not from your implementation. Include cases that should fail. |
-| **Claiming success without running** | Show command output. Say "NOT RUN" when applicable. |
-| **Silencing errors** | No `@ts-ignore`, `as any`, empty catch, or disabled lint rule to get past a problem. Fix the cause or escalate. |
-| **Scope creep** | Do exactly what the plan says. Note ideas in `STATUS.md` under "Parked", do not build them. |
-| **Whole-file regeneration** | Edit minimally. Never rewrite a file you do not fully understand. Preserve unrelated code byte for byte. |
-| **Context loss in long sessions** | Re-read this file and `STATUS.md` at the start of each task; write decisions down in `STATUS.md`. |
-| **Copy-paste duplication** | Search for an existing helper before writing a new one. Reuse or extend. |
-| **Over-engineering** | Prefer the simplest design that satisfies the acceptance criteria and the invariants. No abstractions for hypothetical needs. |
-| **Documentation drift** | Update docs in the same change. README, CHANGELOG, and version numbers must match the verified state. |
+| **Outdated knowledge**                | Check `package.json` versions and the official docs for those versions before using an API.                                                                     |
+| **Plausible but wrong SQL**           | Run every query and migration against a real PostgreSQL. Do not rely on reading it.                                                                             |
+| **Tests that confirm the bug**        | Write tests from the acceptance criteria and the spec, not from your implementation. Include cases that should fail.                                            |
+| **Claiming success without running**  | Show command output. Say "NOT RUN" when applicable.                                                                                                             |
+| **Silencing errors**                  | No `@ts-ignore`, `as any`, empty catch, or disabled lint rule to get past a problem. Fix the cause or escalate.                                                 |
+| **Scope creep**                       | Do exactly what the plan says. Note ideas in `STATUS.md` under "Parked", do not build them.                                                                     |
+| **Whole-file regeneration**           | Edit minimally. Never rewrite a file you do not fully understand. Preserve unrelated code byte for byte.                                                        |
+| **Context loss in long sessions**     | Re-read this file and `STATUS.md` at the start of each task; write decisions down in `STATUS.md`.                                                               |
+| **Copy-paste duplication**            | Search for an existing helper before writing a new one. Reuse or extend.                                                                                        |
+| **Over-engineering**                  | Prefer the simplest design that satisfies the acceptance criteria and the invariants. No abstractions for hypothetical needs.                                   |
+| **Documentation drift**               | Update docs in the same change. README, CHANGELOG, and version numbers must match the verified state.                                                           |
 
 ---
 
@@ -287,21 +287,24 @@ When asking, state: what you know, what you assume, the options with trade-offs,
 Baseline: greenfield repository | Current stage: S0 | WIP: 1 | Freeze: ON
 
 ## Gates (latest run)
-| Gate | Result | Date | Evidence |
-|---|---|---|---|
-| typecheck | red | | |
-| lint | red | | |
-| unit tests | red | | |
-| db tests | missing | | |
-| build | red | | |
+
+| Gate       | Result  | Date | Evidence |
+| ---------- | ------- | ---- | -------- |
+| typecheck  | red     |      |          |
+| lint       | red     |      |          |
+| unit tests | red     |      |          |
+| db tests   | missing |      |          |
+| build      | red     |      |          |
 
 ## Features
-| ID | Feature | Stage | State (not_started / in_progress / done / blocked) | Evidence (PR, test names, run link) | Reviewer |
-|---|---|---|---|---|---|
+
+| ID  | Feature | Stage | State (not_started / in_progress / done / blocked) | Evidence (PR, test names, run link) | Reviewer |
+| --- | ------- | ----- | -------------------------------------------------- | ----------------------------------- | -------- |
 
 ## Waivers
+
 | Date | Rule waived | Reason | Approved by |
-|---|---|---|---|
+| ---- | ----------- | ------ | ----------- |
 
 ## Parked ideas (not to be built now)
 ```
@@ -310,11 +313,10 @@ Baseline: greenfield repository | Current stage: S0 | WIP: 1 | Freeze: ON
 
 ```markdown
 ## Task: <id and short title>
+
 Stage / allowed now? <yes, why>
 Goal (2 sentences):
-Acceptance criteria (testable):
-1.
-2.
+Acceptance criteria (testable): 1. 2.
 Files and modules involved (opened and read):
 Migrations needed? (and how tested from empty and N-1):
 Invariants touched (I1..I11):
@@ -327,19 +329,21 @@ Escalation needed (section 14)?
 
 ```markdown
 ## Completion report: <id>
+
 Summary (what changed, why):
 Acceptance criteria -> tests:
 Gate results (paste output summaries):
+
 - typecheck:
 - lint:
 - unit:
 - db:
 - build:
-NOT RUN (and why):
-Definition of Done checklist (section 6): all items ticked? list exceptions.
-Files changed / lines:
-Known limitations and follow-ups (go to Parked, not built):
-Docs and STATUS.md updated: yes/no
+  NOT RUN (and why):
+  Definition of Done checklist (section 6): all items ticked? list exceptions.
+  Files changed / lines:
+  Known limitations and follow-ups (go to Parked, not built):
+  Docs and STATUS.md updated: yes/no
 ```
 
 ---

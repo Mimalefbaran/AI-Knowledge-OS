@@ -42,6 +42,7 @@ jobs:
         with:
           node-version-file: .node-version
           check-latest: false
+          package-manager-cache: false
 
       - name: Verify the exact Node.js and npm pins
         run: |
@@ -51,6 +52,10 @@ jobs:
       - name: Install from the reviewed lockfile
         if: ${{ hashFiles('package-lock.json') != '' }}
         run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Audit the locked dependency tree
+        if: ${{ hashFiles('package-lock.json') != '' }}
+        run: npm audit --audit-level=moderate
 
       - name: Report a missing reviewed lockfile
         if: ${{ hashFiles('package-lock.json') == '' }}

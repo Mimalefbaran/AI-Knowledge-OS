@@ -88,7 +88,6 @@ test("local dependency inspection rejects floating development dependency ranges
   }
 });
 
-
 test("package-lock inspection accepts exact pins without requiring installed packages", async () => {
   const root = await mkdtemp(join(tmpdir(), "ai-knowledge-os-lock-"));
   try {
