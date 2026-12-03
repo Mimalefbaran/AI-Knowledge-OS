@@ -88,7 +88,6 @@ Make the approved npm runtime pin executable policy and add GitHub Actions workf
 
 No package additions or version changes; no generated/hand-written lockfile; no automatic commit/push; no product application code; no change to PostgreSQL/pgvector pins or architecture decisions.
 
-
 ### Follow-on implementation results
 
 - Test-first evidence: the two npm-version gate tests were added first and failed against the prior gate implementation (14 passed, 2 failed); after enforcing the npm version, the full suite passed (18 passed, 0 failed, 0 skipped).

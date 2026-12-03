@@ -23,7 +23,6 @@ All notable, verified project changes are recorded here. This repository has not
 - Lockfile generation still fails with `EAI_AGAIN` resolving `registry.npmjs.org`. The npm cache is empty. Docker, Podman, and PostgreSQL server/client tools are unavailable. No real PostgreSQL/pgvector test has passed.
 - At the initial checkpoint, hosted CI had not been run because no real, reviewed lockfile was available. The follow-on section below records the CI workflow configuration added afterward. No product features or UI have been started; S0-01 remains blocked.
 
-
 ### S0-01 follow-on — CI wiring and npm pin enforcement (not yet hosted-verified)
 
 - Extended the runtime policy and quality gate to enforce the exact npm `10.9.2` pin from npm's execution user-agent, in addition to Node.js `22.16.0`.
