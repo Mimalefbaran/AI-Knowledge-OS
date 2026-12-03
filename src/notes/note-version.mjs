@@ -9,15 +9,13 @@
  */
 
 /**
- * @typedef {
- *   "INVALID_VERSION_INPUT" |
+ * @typedef {"INVALID_VERSION_INPUT" |
  *   "INVALID_IDENTITY" |
  *   "INVALID_VERSION_NUMBER" |
  *   "INVALID_TIMESTAMP" |
  *   "INVALID_DOCUMENT" |
  *   "VERSION_IDENTITY_MISMATCH" |
- *   "INVALID_RESTORATION_TARGET"
- * } NoteVersionErrorCode
+ *   "INVALID_RESTORATION_TARGET"} NoteVersionErrorCode
  */
 
 const timestampPattern = new RegExp(
@@ -183,6 +181,7 @@ function copyJsonObject(value, ancestors) {
     rejectDocument();
   }
 
+  /** @type {Record<string, unknown>} */
   const copy = {};
   for (const key of keys) {
     if (typeof key !== "string") {
