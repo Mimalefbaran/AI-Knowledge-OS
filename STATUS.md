@@ -61,3 +61,5 @@ The architecture report dated 2026-11-26 states that ADRs 001–015 are accepted
 - React/Fastify product application scaffolding.
 
 The approved direction remains a web-first React MVP; Electron is deferred. Product work remains frozen until the human explicitly closes S0 in STATUS.md.
+
+I'm closing this S0 state with the word "closed".
