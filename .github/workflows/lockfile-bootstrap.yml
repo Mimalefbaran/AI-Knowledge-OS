@@ -54,6 +54,9 @@ jobs:
       - name: Install from the generated candidate lockfile
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Audit the resolved dependency tree
+        run: npm audit --audit-level=moderate
+
       - name: Run the complete quality gate against the pinned database
         if: always()
         run: npm run gate
