@@ -5,13 +5,7 @@ import { resolve } from "node:path";
 import { inspectLocalDependencies } from "./dependency-policy.mjs";
 import { isSupportedNodeVersion, isSupportedNpmVersion } from "../src/tooling/runtime-policy.mjs";
 
-export const GATE_SCRIPTS = Object.freeze([
-  "typecheck",
-  "lint",
-  "test",
-  "test:db",
-  "build",
-]);
+export const GATE_SCRIPTS = Object.freeze(["typecheck", "lint", "test", "test:db", "build"]);
 
 /** @param {string | undefined} userAgent */
 function readNpmVersion(userAgent) {
@@ -35,9 +29,7 @@ function executeNpmScript(script) {
 
     child.once("error", (error) => {
       const errorCode =
-        typeof error === "object" && error !== null && "code" in error
-          ? String(error.code)
-          : "SPAWN_ERROR";
+        typeof error === "object" && error !== null && "code" in error ? String(error.code) : "SPAWN_ERROR";
       console.error(`Unable to start quality check "${script}" (${errorCode}).`);
       resolveExitCode(1);
     });
@@ -95,9 +87,8 @@ async function runRequiredChecks(checkDependencies, execute, writeError) {
  */
 export async function runGate(options = {}) {
   const nodeVersion = options.nodeVersion ?? process.versions.node;
-  const npmVersion = options.npmVersion === undefined
-    ? readNpmVersion(process.env.npm_config_user_agent)
-    : options.npmVersion;
+  const npmVersion =
+    options.npmVersion === undefined ? readNpmVersion(process.env.npm_config_user_agent) : options.npmVersion;
   const execute = options.execute ?? executeNpmScript;
   const checkDependencies = options.checkDependencies ?? inspectLocalDependencies;
   const writeError = options.writeError ?? console.error;
